@@ -7,9 +7,10 @@ All helper functions are automatically available after installation. No configur
 
 Functions that PHP already provides, such as `str_contains`, `str_starts_with`, and `str_ends_with`, keep their native PHP signatures and accept one string needle. Use `str_contains_any` or `str_contains_all` when checking several needles.
 
-PHP 8.5 also provides native `array_first` and `array_last`, which accept only an array. For callback filtering or default values on any supported PHP version, use the existing `array_where`, `array_value_first`, and `array_value_last` helpers:
+PHP 8.5 and later provide native `array_first` and `array_last`, which accept only an array. For callback filtering or default values on any supported PHP version, use the existing `array_where`, `array_value_first`, and `array_value_last` helpers:
 
 ```php
+$items = [100, 200, 300];
 $first = array_value_first(array_where($items, fn ($item) => $item > 150), 'default');
 $last = array_value_last(array_where($items, fn ($item) => $item < 250), 'default');
 ```
@@ -27,9 +28,10 @@ $plural = str_plural('user', 2); // "users"
 $masked = str_mask('1234567890', '*', 3, 4); // "123****890"
 
 // Array operations
-$value = array_get($data, 'user.profile.name', 'Default');
-$hasKey = array_has($data, 'user.email');
-$first = array_key_first($array);
+$data = ['user' => ['profile' => ['name' => 'Taylor']]];
+$value = array_get($data, 'user.profile.name', 'Default'); // "Taylor"
+$hasKey = array_has($data, 'user.email'); // false
+$first = array_key_first($data); // "user"
 
 // General utilities
 if (blank($value)) {

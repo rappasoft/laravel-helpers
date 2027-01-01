@@ -19,8 +19,9 @@ composer require rappasoft/laravel-helpers
 
 ## Version Compatibility
 
-- **Version 3.0+**: PHP 8.1+, Laravel 10/11/12 compatible
-- **Version 2.x**: PHP 7.3-8.0, Laravel 8 compatible
+Version 3.x requires PHP 8.1 or later with `ctype` and `mbstring`. The CI suite covers PHP 8.1 through 8.6. Use a [supported PHP release](https://www.php.net/supported-versions.php) for production.
+
+PHP 8.5 and later provide native `array_first()` and `array_last()` functions that accept only an array. See the [usage guide](https://rappasoft.com/docs/laravel-helpers/v3/usage) for portable filtering and default values.
 
 ## After Installation
 
@@ -31,8 +32,8 @@ Once installed, all helper functions are automatically available in your project
 
 require 'vendor/autoload.php';
 
-// All helpers are now available!
+$data = ['user' => ['name' => 'Taylor']];
 $slug = str_slug('Hello World'); // "hello-world"
-$array = array_get($data, 'user.name');
+$value = array_get($data, 'user.name'); // "Taylor"
 $isEmpty = blank($value);
 ```
