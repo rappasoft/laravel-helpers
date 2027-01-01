@@ -7,7 +7,7 @@
 [![Tests](https://github.com/rappasoft/laravel-helpers/workflows/Tests/badge.svg)](https://github.com/rappasoft/laravel-helpers/actions)
 [![PHP Version](https://img.shields.io/packagist/php-v/rappasoft/laravel-helpers.svg?style=flat-square)](https://packagist.org/packages/rappasoft/laravel-helpers)
 
-This project takes the useful [Laravel helper functions](https://laravel.com/docs/helpers) and allows you to use them in Non-Laravel projects. Updated for compatibility with Laravel 10, 11, and 12.
+Use familiar [Laravel helpers](https://laravel.com/docs/helpers) in standalone PHP projects. This package has no Laravel framework dependency. See the [usage guide](docs/usage.md) for the available functions and their signatures.
 
 ### Enjoying this package? [Buy me a beer 🍺](https://www.buymeacoffee.com/rappasoft)
 
@@ -38,9 +38,10 @@ $plural = str_plural('user', 2); // "users"
 $masked = str_mask('1234567890', '*', 3, 4); // "123****890"
 
 // Array helpers
-$value = array_get($data, 'user.profile.name', 'Default');
-$hasKey = array_has($data, 'user.email');
-$first = array_key_first($array);
+$data = ['user' => ['profile' => ['name' => 'Taylor']]];
+$value = array_get($data, 'user.profile.name', 'Default'); // "Taylor"
+$hasKey = array_has($data, 'user.email'); // false
+$first = array_key_first($data); // "user"
 
 // General helpers
 if (blank($value)) {

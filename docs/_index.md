@@ -1,6 +1,6 @@
 ---
-title: Laravel Helpers
-slogan: Laravel helper functions for Non-Laravel projects. Compatible with Laravel 10, 11, and 12.
+title: v3
+slogan: Laravel-style helper functions for standalone PHP projects.
 githubUrl: https://github.com/rappasoft/laravel-helpers
 branch: master
 ---

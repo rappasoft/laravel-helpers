@@ -24,6 +24,7 @@ jobs:
                     - "8.3"
                     - "8.4"
                     - "8.5"
+                    - "8.6"
 
         steps:
             - name: Checkout code
@@ -36,14 +37,14 @@ jobs:
                   coverage: none
                   tools: composer
 
-            - name: Validate composer.json and composer.lock
+            - name: Validate composer.json
               run: composer validate --strict
 
             - name: Cache Composer dependencies
               uses: actions/cache@v6
               with:
                   path: ~/.composer/cache
-                  key: ${{ runner.os }}-php-${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.lock') }}
+                  key: ${{ runner.os }}-php-${{ matrix.php-version }}-composer-${{ hashFiles('composer.json') }}
                   restore-keys: |
                       ${{ runner.os }}-php-${{ matrix.php-version }}-composer-
 

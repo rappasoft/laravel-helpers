@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Test PHP 8.6 alongside PHP 8.1–8.5 and key the Composer cache by the package manifest.
+- Clarify standalone PHP requirements and make the installation and quick-start examples runnable.
+
 ## [3.0.2] - 2026-10-09
 
 ### Fixed
